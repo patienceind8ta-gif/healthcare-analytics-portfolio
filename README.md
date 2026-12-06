@@ -67,6 +67,11 @@ Cleaned reports join one-to-one to encounters on `encounter_id`. A calendar tabl
 
 ![Model relationships](docs/images/model-relationships.png)
 
+### Video walkthrough
+Live interaction with the dashboard.
+
+![Walkthrough](docs/images/walkthrough.mp4).
+
 ## SQL pipeline
 
 The scripts in [`sql/`](sql/) are numbered in the order they run.
