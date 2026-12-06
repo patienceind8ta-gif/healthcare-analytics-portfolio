@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/52212cfb-94c8-49d8-a901-25a12665abde
+
 # Healthcare Performance Analytics: from messy clinical notes to an executive dashboard
 
 An end-to-end analytics project. I cleaned and standardised **216,648 free-text clinical reports**, joined them to structured encounter records, and built a **six-page interactive Power BI dashboard** with an executive report of findings and recommendations.
