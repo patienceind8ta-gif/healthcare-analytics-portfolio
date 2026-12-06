@@ -44,6 +44,7 @@ The full write-up is in **[docs/executive-report.md](docs/executive-report.md)**
 | Chronic care | Chronic-condition impact; frequent attenders by diagnosis category |
 | Data quality | Accuracy before and after cleaning; how each value was resolved |
 
+
 ### Overview
 ![Overview page](docs/images/1-overview.png)
 
@@ -66,11 +67,6 @@ The full write-up is in **[docs/executive-report.md](docs/executive-report.md)**
 Cleaned reports join one-to-one to encounters on `encounter_id`. A calendar table drives the year slicer, and every measure sits in a dedicated `_Measures` table.
 
 ![Model relationships](docs/images/model-relationships.png)
-
-### Video walkthrough
-Live interaction with the dashboard.
-
-![Walkthrough](docs/images/walkthrough.mp4).
 
 ## SQL pipeline
 
