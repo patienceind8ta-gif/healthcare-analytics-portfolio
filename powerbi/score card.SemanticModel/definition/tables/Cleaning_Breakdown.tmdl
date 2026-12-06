@@ -29,7 +29,7 @@ table Cleaning_Breakdown
 
 	column rows
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 02c2beed-c3c3-470a-a583-5899578de58c
 		summarizeBy: sum
 		sourceColumn: rows

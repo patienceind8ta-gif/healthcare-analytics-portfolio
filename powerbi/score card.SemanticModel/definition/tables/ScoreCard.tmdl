@@ -3,7 +3,7 @@ table ScoreCard
 
 	column field_order
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: f6ba8bd6-8608-4e28-96d7-46d953313ea1
 		summarizeBy: none
 		sourceColumn: field_order
@@ -20,7 +20,7 @@ table ScoreCard
 
 	column rows_in_scope
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 100b0094-ff17-4f46-b244-dcb07a1c47dd
 		summarizeBy: none
 		sourceColumn: rows_in_scope
@@ -29,7 +29,7 @@ table ScoreCard
 
 	column baseline_correct
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: be60b50a-f466-4388-a12d-106b466b6471
 		summarizeBy: none
 		sourceColumn: baseline_correct
@@ -38,7 +38,7 @@ table ScoreCard
 
 	column standardised
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 8bfa5521-a767-4529-aaf2-520cea5bda0d
 		summarizeBy: none
 		sourceColumn: standardised
@@ -47,7 +47,7 @@ table ScoreCard
 
 	column final_correct
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 5222b9b5-c8b7-4e4d-ae64-2fb2d75b9710
 		summarizeBy: none
 		sourceColumn: final_correct
