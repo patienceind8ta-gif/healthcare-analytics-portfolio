@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Ambiguous dates",
-              "nativeQueryRef": "Ambiguous dates",
-              "format": "G"
+              "nativeQueryRef": "Ambiguous dates"
             }
           ]
         }

@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "_Measures.ICD conflicts",
-              "nativeQueryRef": "ICD conflicts",
-              "format": "G"
+              "nativeQueryRef": "ICD conflicts"
             }
           ]
         }

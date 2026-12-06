@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Legitimately blank medications",
-              "nativeQueryRef": "Legitimately blank medications",
-              "format": "G"
+              "nativeQueryRef": "Legitimately blank medications"
             }
           ]
         }
