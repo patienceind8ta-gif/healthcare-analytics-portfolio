@@ -1,0 +1,603 @@
+table Encounters
+	lineageTag: 631991e1-187f-4c9a-a0e5-b0cf3b02eb5b
+
+	column encounter_id
+		dataType: string
+		lineageTag: 5a670742-d43c-42a8-960c-b704715e2320
+		summarizeBy: none
+		sourceColumn: encounter_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_id
+		dataType: string
+		lineageTag: 32c5fae8-681a-43ca-afc5-2ed803c6da43
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column medical_record_number
+		dataType: string
+		lineageTag: 614fbf2e-4efc-494f-8c04-9c3cc5b5cae5
+		summarizeBy: none
+		sourceColumn: medical_record_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_name
+		dataType: string
+		lineageTag: 0591839e-6598-4735-8819-2b1455964fe4
+		summarizeBy: none
+		sourceColumn: patient_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: b2cd71ec-fc9a-4baf-a21d-5adc87858dd8
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ae011ce-e420-4ac9-af51-eb35d519cb64
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		variation Variation
+			isDefault
+			relationship: e6268735-4745-4071-9624-c7d963f307bd
+			defaultHierarchy: LocalDateTable_1583a660-0ad8-4541-ab9d-efa5cfc30e46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age_at_encounter
+		dataType: int64
+		formatString: 0
+		lineageTag: 347892f8-9003-4f01-8200-64eed7eebde4
+		summarizeBy: sum
+		sourceColumn: age_at_encounter
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 6e110d05-6f70-4655-a6ad-088d1498b94d
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: b6edd5a3-7c9a-4daf-a6d2-8c16408fc9f7
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_region
+		dataType: string
+		lineageTag: 726fd040-95d4-4fab-9999-e18a38653dff
+		summarizeBy: none
+		sourceColumn: patient_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column residence_type
+		dataType: string
+		lineageTag: 6736e6b4-4f08-4f9d-abf0-2165da8e807a
+		summarizeBy: none
+		sourceColumn: residence_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column insurance_type
+		dataType: string
+		lineageTag: 657bd0d0-a6ab-4294-881f-ba0c73734ea5
+		summarizeBy: none
+		sourceColumn: insurance_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column smoking_status
+		dataType: string
+		lineageTag: 565883b3-ae63-4635-84f2-4415a1347992
+		summarizeBy: none
+		sourceColumn: smoking_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column bmi
+		dataType: double
+		lineageTag: f5934f17-31d9-4353-a994-ba2fe849c8e5
+		summarizeBy: sum
+		sourceColumn: bmi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column blood_type
+		dataType: string
+		lineageTag: d2728abd-aeef-49dd-9f36-1bc61ec20b39
+		summarizeBy: none
+		sourceColumn: blood_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_condition_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e3a20de2-fc16-4918-9ec5-06027ba914ea
+		summarizeBy: sum
+		sourceColumn: chronic_condition_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column visit_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 334953c8-a7f9-42fd-aa0f-9351428b088e
+		summarizeBy: sum
+		sourceColumn: visit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_patient_flag
+		dataType: string
+		lineageTag: 01170bad-9bc3-4b94-a819-dfedd5d0a4eb
+		summarizeBy: none
+		sourceColumn: new_patient_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: 7afe8139-727c-40a0-9d91-ef28ed26f64e
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_type
+		dataType: string
+		lineageTag: 906cd2f6-ed15-4846-bf55-f4f1ac37e3ea
+		summarizeBy: none
+		sourceColumn: facility_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_region
+		dataType: string
+		lineageTag: afa09f11-4025-493a-8b73-a02200b9f7f8
+		summarizeBy: none
+		sourceColumn: facility_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 0e5e29dc-e201-4f65-b596-a159e7d6a56b
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column physician_id
+		dataType: string
+		lineageTag: 1c89b304-a6be-4439-a7de-01fc10a03bdd
+		summarizeBy: none
+		sourceColumn: physician_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column physician_name
+		dataType: string
+		lineageTag: 9cb0d842-2b0c-42ce-a0bd-6568ccf1f7e9
+		summarizeBy: none
+		sourceColumn: physician_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_type
+		dataType: string
+		lineageTag: 3c76c1f8-b8c3-4149-9144-f1bb1b4152ee
+		summarizeBy: none
+		sourceColumn: encounter_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ceedc92-825b-48a8-9a07-e74ffb0caf5c
+		summarizeBy: none
+		sourceColumn: encounter_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column encounter_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7d2d188a-74cb-41b3-806c-a2ec6cf5b472
+		summarizeBy: none
+		sourceColumn: encounter_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column referral_source
+		dataType: string
+		lineageTag: ddc4a109-71f0-4b05-be82-d3a2cfe6129e
+		summarizeBy: none
+		sourceColumn: referral_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column triage_level
+		dataType: string
+		lineageTag: 2febbead-e6b5-4c46-8b75-bae053e72f6a
+		summarizeBy: none
+		sourceColumn: triage_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column chief_complaint
+		dataType: string
+		lineageTag: 1cfee355-dbee-4042-a09c-d2aca39c95f7
+		summarizeBy: none
+		sourceColumn: chief_complaint
+
+		annotation SummarizationSetBy = Automatic
+
+	column wait_time_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 423c07a1-9e77-4db8-850d-b821b570f4a7
+		summarizeBy: sum
+		sourceColumn: wait_time_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column consultation_duration_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 40a9fe99-80e3-43dd-99ec-26e68afc1601
+		summarizeBy: sum
+		sourceColumn: consultation_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column systolic_bp
+		dataType: int64
+		formatString: 0
+		lineageTag: c321a985-b0c0-432f-bdb6-9141da2dc76b
+		summarizeBy: sum
+		sourceColumn: systolic_bp
+
+		annotation SummarizationSetBy = Automatic
+
+	column diastolic_bp
+		dataType: int64
+		formatString: 0
+		lineageTag: 0af40a03-3b0f-44ae-ae14-e4880e42086e
+		summarizeBy: sum
+		sourceColumn: diastolic_bp
+
+		annotation SummarizationSetBy = Automatic
+
+	column heart_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: c19ac281-155b-4db8-8d65-13c91d48adb0
+		summarizeBy: sum
+		sourceColumn: heart_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column temperature_c
+		dataType: double
+		lineageTag: b2b6f22d-3044-43b6-af66-4e78006ce7a4
+		summarizeBy: sum
+		sourceColumn: temperature_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column respiratory_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: 50379e13-37a9-47fb-bff2-04e0ea889dd5
+		summarizeBy: sum
+		sourceColumn: respiratory_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column oxygen_saturation_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: bfcb66b7-34e5-429c-af41-a39e60f255f4
+		summarizeBy: sum
+		sourceColumn: oxygen_saturation_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_icd10_code
+		dataType: string
+		lineageTag: e9ce9713-ab99-4852-b376-61d3681f067a
+		summarizeBy: none
+		sourceColumn: primary_icd10_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_diagnosis
+		dataType: string
+		lineageTag: 21d04b58-ab07-4fca-b576-c48b938086e3
+		summarizeBy: none
+		sourceColumn: primary_diagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_category
+		dataType: string
+		lineageTag: e9713eb1-c1c5-4e7d-a90a-61881ddffe65
+		summarizeBy: none
+		sourceColumn: diagnosis_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column secondary_icd10_code
+		dataType: string
+		lineageTag: 777b2e1c-2a0c-4557-aed2-5545ea904d77
+		summarizeBy: none
+		sourceColumn: secondary_icd10_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column secondary_diagnosis
+		dataType: string
+		lineageTag: ef0cadf0-0044-4670-82cc-176462a3075e
+		summarizeBy: none
+		sourceColumn: secondary_diagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 76898de8-8410-48e9-a5b6-c56d285961c4
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_test_name
+		dataType: string
+		lineageTag: 562fae5f-1ff2-4c5a-8380-bebae8570937
+		summarizeBy: none
+		sourceColumn: lab_test_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_result_value
+		dataType: double
+		lineageTag: 1f2735eb-09a1-4d5b-a0f4-7a007660574f
+		summarizeBy: sum
+		sourceColumn: lab_result_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lab_unit
+		dataType: string
+		lineageTag: edb8cbdb-9cdd-45da-b3a2-e558971d2765
+		summarizeBy: none
+		sourceColumn: lab_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_reference_range
+		dataType: string
+		lineageTag: f0162a4f-e6ca-4bde-8d64-e8dfcfa66256
+		summarizeBy: none
+		sourceColumn: lab_reference_range
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_result_flag
+		dataType: string
+		lineageTag: 90cf254f-9340-40ac-b44e-b7c116d33303
+		summarizeBy: none
+		sourceColumn: lab_result_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_performed
+		dataType: string
+		lineageTag: 5fdd6832-d4c2-4a42-9d07-01f7f647bbbb
+		summarizeBy: none
+		sourceColumn: procedure_performed
+
+		annotation SummarizationSetBy = Automatic
+
+	column medication_prescribed
+		dataType: string
+		lineageTag: 92e6249b-af56-4fd9-b6a1-0b17cfc265aa
+		summarizeBy: none
+		sourceColumn: medication_prescribed
+
+		annotation SummarizationSetBy = Automatic
+
+	column medications_prescribed_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ea7191-653e-493d-b79f-4871ae59b1b9
+		summarizeBy: sum
+		sourceColumn: medications_prescribed_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column admitted_flag
+		dataType: string
+		lineageTag: 637bf551-50a5-4dae-9b59-1e80adfc7017
+		summarizeBy: none
+		sourceColumn: admitted_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column admission_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a16e57eb-dc27-45f1-ac51-c5b576c9b2e8
+		summarizeBy: none
+		sourceColumn: admission_date
+
+		variation Variation
+			isDefault
+			relationship: 2553be3f-74c8-4d81-83fa-79e154677970
+			defaultHierarchy: LocalDateTable_ab3a2418-64e4-4dc8-b205-97c4323c3a53.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column discharge_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a917623-8224-4968-bda6-95f4ea50d828
+		summarizeBy: none
+		sourceColumn: discharge_date
+
+		variation Variation
+			isDefault
+			relationship: 51c48d65-0a3d-41c1-bf85-ece2732ca03e
+			defaultHierarchy: LocalDateTable_361c0b4a-2d66-4cda-aece-a87112cff9a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column length_of_stay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c86cf93-edbd-4e18-8b83-becbf423a0e8
+		summarizeBy: sum
+		sourceColumn: length_of_stay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column ward_type
+		dataType: string
+		lineageTag: b369e1c6-ad76-49db-a460-6b4859f748b8
+		summarizeBy: none
+		sourceColumn: ward_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_disposition
+		dataType: string
+		lineageTag: 237645a8-28f8-4b80-b71a-b4f1bc8e7d9e
+		summarizeBy: none
+		sourceColumn: discharge_disposition
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmitted_within_30d
+		dataType: string
+		lineageTag: b4f44ee9-7622-4e07-8402-d0edf62fddce
+		summarizeBy: none
+		sourceColumn: readmitted_within_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges
+		dataType: double
+		lineageTag: c49b62ca-8737-4c36-bcb6-aaafce3f70e1
+		summarizeBy: sum
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column insurance_paid
+		dataType: double
+		lineageTag: 81c6c3f9-6c3c-4faa-bf58-30e894592e8d
+		summarizeBy: sum
+		sourceColumn: insurance_paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column patient_paid
+		dataType: double
+		lineageTag: 959efd1c-45d5-456a-b0a2-b68e48b2cb99
+		summarizeBy: sum
+		sourceColumn: patient_paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column outstanding_balance
+		dataType: double
+		lineageTag: 50e4ab93-6e30-4e37-82a1-c366a4419271
+		summarizeBy: sum
+		sourceColumn: outstanding_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_status
+		dataType: string
+		lineageTag: 1d126576-f8fb-4288-aca3-8d446282b609
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_satisfaction_score
+		dataType: int64
+		formatString: 0
+		lineageTag: cfd600a2-7963-4239-b972-ddaa9680c27d
+		summarizeBy: sum
+		sourceColumn: patient_satisfaction_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column follow_up_required
+		dataType: string
+		lineageTag: 07b8d492-6f80-4b42-9642-e205a1bab673
+		summarizeBy: none
+		sourceColumn: follow_up_required
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Encounters = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\data\healthcare_encounters_dataset.csv"), [Delimiter = ",", Columns = 66, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"encounter_id", type text}, {"patient_id", type text}, {"medical_record_number", type text}, {"patient_name", type text}, {"gender", type text}, {"date_of_birth", type date}, {"age_at_encounter", Int64.Type}, {"age_group", type text}, {"marital_status", type text}, {"patient_region", type text}, {"residence_type", type text}, {"insurance_type", type text}, {"smoking_status", type text}, {"bmi", type number}, {"blood_type", type text}, {"chronic_condition_count", Int64.Type}, {"visit_number", Int64.Type}, {"new_patient_flag", type text}, {"facility_name", type text}, {"facility_type", type text}, {"facility_region", type text}, {"department", type text}, {"physician_id", type text}, {"physician_name", type text}, {"encounter_type", type text}, {"encounter_date", type date}, {"encounter_time", type time}, {"referral_source", type text}, {"triage_level", type text}, {"chief_complaint", type text}, {"wait_time_minutes", Int64.Type}, {"consultation_duration_min", Int64.Type}, {"systolic_bp", Int64.Type}, {"diastolic_bp", Int64.Type}, {"heart_rate", Int64.Type}, {"temperature_c", type number}, {"respiratory_rate", Int64.Type}, {"oxygen_saturation_pct", Int64.Type}, {"primary_icd10_code", type text}, {"primary_diagnosis", type text}, {"diagnosis_category", type text}, {"secondary_icd10_code", type text}, {"secondary_diagnosis", type text}, {"severity", type text}, {"lab_test_name", type text}, {"lab_result_value", type number}, {"lab_unit", type text}, {"lab_reference_range", type text}, {"lab_result_flag", type text}, {"procedure_performed", type text}, {"medication_prescribed", type text}, {"medications_prescribed_count", Int64.Type}, {"admitted_flag", type text}, {"admission_date", type date}, {"discharge_date", type date}, {"length_of_stay_days", Int64.Type}, {"ward_type", type text}, {"discharge_disposition", type text}, {"readmitted_within_30d", type text}, {"total_charges", type number}, {"insurance_paid", type number}, {"patient_paid", type number}, {"outstanding_balance", type number}, {"payment_status", type text}, {"patient_satisfaction_score", Int64.Type}, {"follow_up_required", type text}}, "en-US"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed column type",{{"triage_level", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

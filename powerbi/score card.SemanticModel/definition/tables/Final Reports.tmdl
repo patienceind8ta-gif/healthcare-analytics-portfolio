@@ -1,0 +1,163 @@
+table 'Final Reports'
+	lineageTag: e28835e8-bc2e-4e11-9f4b-0fc56dda0c17
+
+	column report_id
+		dataType: string
+		lineageTag: 33b618c5-45c7-4eaf-8329-489de8e67470
+		summarizeBy: none
+		sourceColumn: report_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_id
+		dataType: string
+		lineageTag: d7097013-9134-46e6-80ae-fa1acb00e0ed
+		summarizeBy: none
+		sourceColumn: encounter_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_id
+		dataType: string
+		lineageTag: 3f662f98-fbeb-418a-98fa-1a47da3f34ce
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0277c355-e874-4aca-b9a6-21c9855205b3
+		summarizeBy: none
+		sourceColumn: report_date
+
+		variation Variation
+			isDefault
+			relationship: 3d0186da-a8fd-47ca-a2c7-05a3bf22dfa2
+			defaultHierarchy: LocalDateTable_4d3d04c5-4b6e-4987-9644-617ade6bcd46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_clarity
+		dataType: string
+		lineageTag: 9153d9f4-f655-42a7-a781-b37121ec3ebd
+		summarizeBy: none
+		sourceColumn: date_clarity
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis
+		dataType: string
+		lineageTag: e428c490-1bf3-44c6-8b8f-80afe7b5607b
+		summarizeBy: none
+		sourceColumn: diagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_icd10
+		dataType: string
+		lineageTag: a77322ad-c5b1-4b44-ad82-b001edc73188
+		summarizeBy: none
+		sourceColumn: diagnosis_icd10
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_method
+		dataType: string
+		lineageTag: 06a37b72-a551-4626-b836-ebf815b65d03
+		summarizeBy: none
+		sourceColumn: diagnosis_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd10_code
+		dataType: string
+		lineageTag: e396708a-f456-4536-922f-290cfd2b521a
+		summarizeBy: none
+		sourceColumn: icd10_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd_status
+		dataType: string
+		lineageTag: 4183d515-37d4-433b-ba63-eddaf7c15a18
+		summarizeBy: none
+		sourceColumn: icd_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd_conflict
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f906bad-cf83-4ff5-abeb-166e2f57dfac
+		summarizeBy: none
+		sourceColumn: icd_conflict
+
+		annotation SummarizationSetBy = Automatic
+
+	column medication
+		dataType: string
+		lineageTag: b29e2ead-83b7-47d3-8eac-021da266e12d
+		summarizeBy: none
+		sourceColumn: medication
+
+		annotation SummarizationSetBy = Automatic
+
+	column medication_method
+		dataType: string
+		lineageTag: 12714b59-6513-4114-928b-5b16fcf4a0f2
+		summarizeBy: none
+		sourceColumn: medication_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_test
+		dataType: string
+		lineageTag: 70457cf9-19a2-4fc0-973c-b02bda05ac78
+		summarizeBy: none
+		sourceColumn: lab_test
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_value
+		dataType: double
+		lineageTag: adbb588c-7e60-4ef4-9799-e06d2359a370
+		summarizeBy: sum
+		sourceColumn: lab_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lab_unit
+		dataType: string
+		lineageTag: 65a5e67b-3ff5-462d-8846-3aebe4d9fcb5
+		summarizeBy: none
+		sourceColumn: lab_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_flag
+		dataType: string
+		lineageTag: a54b5f85-6a57-42eb-bd75-5417973bb24d
+		summarizeBy: none
+		sourceColumn: lab_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Final Reports' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5433", "postgres"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "reports_final"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

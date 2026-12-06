@@ -1,0 +1,262 @@
+table _Measures
+	lineageTag: 096453ea-344c-4e69-9422-0fea22304c30
+
+	measure 'Total Encounters' = COUNTROWS ( encounters )
+		formatString: #,0
+		displayFolder: Activity
+		lineageTag: 15853137-f161-43d7-9f80-127653d63619
+
+	measure Patients = DISTINCTCOUNT ( encounters[patient_id] )
+		formatString: #,0
+		displayFolder: Activity
+		lineageTag: e408a65c-e1a2-474d-bc6d-6f428c074b32
+
+	measure 'Avg Wait (min)' = AVERAGE ( encounters[wait_time_minutes] )
+		formatString: 0.0
+		displayFolder: Access & experience
+		lineageTag: a15722d6-06ee-4ff9-96b6-73d7f2768234
+
+	measure 'Avg Satisfaction' = AVERAGE ( encounters[patient_satisfaction_score] )
+		formatString: 0.00
+		displayFolder: Access & experience
+		lineageTag: 4bf7c11d-3f00-472d-af89-8cf05333e309
+
+	measure 'Median Wait (min)' = MEDIAN ( encounters[wait_time_minutes] )
+		formatString: 0.0
+		displayFolder: Access & experience
+		lineageTag: 76285ed3-2d3f-4eda-9267-e3188afc1965
+
+	measure 'Satisfaction Responses' = COUNT ( encounters[patient_satisfaction_score] )
+		formatString: #,0
+		displayFolder: Access & experience
+		lineageTag: 1fa53da3-ffb0-4429-9ee8-dbf1eadf6bf1
+
+	measure 'Response Rate' = DIVIDE ( [Satisfaction Responses], [Total Encounters] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Access & experience
+		lineageTag: 6a83b4fb-ef14-4fa3-869b-f81d01526800
+
+	measure 'Avg LOS (days)' = AVERAGE ( encounters[length_of_stay_days] )
+		formatString: 0.0
+		displayFolder: Inpatient
+		lineageTag: 525de109-b88b-4da2-8202-a7938ea132a4
+
+	measure 'Median LOS (days)' = ```
+			MEDIAN ( encounters[length_of_stay_days] )
+			
+			```
+		formatString: 0.0
+		displayFolder: Inpatient
+		lineageTag: a93b1f1d-d336-46ae-9ec1-b339256c54f2
+
+	measure 'Bed Days' = ```
+			SUM ( encounters[length_of_stay_days] )
+			
+			```
+		formatString: #,0
+		displayFolder: Inpatient
+		lineageTag: c86a4c9f-c451-40b2-9e2f-3aa8c9a39710
+
+	measure 'Inpatient Deaths' =
+			
+			CALCULATE ( [Admissions], encounters[discharge_disposition] = "Deceased" )
+		formatString: #,0
+		displayFolder: Inpatient
+		lineageTag: f00615a4-4a9e-4c0d-b510-3e82a5961e70
+
+	measure 'Inpatient Mortality' = DIVIDE ( [Inpatient Deaths], [Admissions] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Inpatient
+		lineageTag: e9bcf511-a2a4-4464-9d8f-da117eca1ee6
+
+	measure 'Deceased Flagged Follow-up' =
+			
+			CALCULATE ( [Inpatient Deaths], encounters[follow_up_required] = "Yes" )
+		formatString: #,0
+		displayFolder: Inpatient
+		lineageTag: c9a3a6df-6774-4e86-a2a8-ba41cf33e95e
+
+	measure 'Deceased Flagged Label' = FORMAT ( [Deceased Flagged Follow-up], "#,0" ) & " of " & FORMAT ( [Inpatient Deaths], "#,0" )
+		displayFolder: Inpatient
+		lineageTag: 3f0b7c1e-9a4d-4c2b-8e61-5d2a7f9c0b14
+
+	measure 'Total Charges' = SUM ( encounters[total_charges] )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: f7a6a45c-f6c0-451f-90ce-6ad36681ec34
+
+	measure 'Insurance Paid' = SUM ( encounters[insurance_paid] )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: b1c7c38b-7199-4e3f-b759-e255ecb2c7e9
+
+	measure 'Patient Paid' = SUM ( encounters[patient_paid] )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 7ecfcdec-fe53-473e-b702-8efcdc82dc46
+
+	measure 'Outstanding Balance' = SUM ( encounters[outstanding_balance] )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 2747d3be-075e-4ffd-8253-d939d36e06e7
+
+	measure Collected = [Insurance Paid] + [Patient Paid]
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 39840c85-01d2-4043-8178-ebb4f998d22b
+
+	measure 'Written Off' =
+			-- Charges not paid and no longer owed (only 'Written Off' bills have this gap)
+			[Total Charges] - [Collected] - [Outstanding Balance]
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: e67ecb9e-e7f5-45ef-b0bf-99c58f51a65a
+
+	measure 'Collection Rate' = DIVIDE ( [Collected], [Total Charges] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Revenue
+		lineageTag: eb5a5c5c-da36-4e51-8201-9441096bdeda
+
+	measure 'Write-off Rate' = DIVIDE ( [Written Off], [Total Charges] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Revenue
+		lineageTag: 0b1909e5-b2f5-4efc-bb91-5f8a3ff4e51b
+
+	measure 'Avg Charge per Encounter' = DIVIDE ( [Total Charges], [Total Encounters] )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 55ceca4f-d8c0-4a02-a154-a0a75e9b9e1a
+
+	measure 'Chronic Patients' = CALCULATE ( [Patients], encounters[chronic_condition_count] >= 1 )
+		formatString: #,0
+		displayFolder: Chronic care
+		lineageTag: dbfb0721-1838-47dd-ba87-a59119e9cefa
+
+	measure 'Chronic Patient Share' = DIVIDE ( [Chronic Patients], [Patients] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Chronic care
+		lineageTag: e8794453-af61-47f1-9d10-ee58411fab27
+
+	measure 'Visits per Patient' = DIVIDE ( [Total Encounters], [Patients] )
+		formatString: 0.0
+		displayFolder: Chronic care
+		lineageTag: 1b9b05d1-332d-4d97-b7f3-9b3d883f8487
+
+	measure 'Frequent Attenders' =
+			-- Patients with 10+ encounters in the selected period (counted across all diagnosis categories)
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( encounters[patient_id] ),
+			        CALCULATE ( [Total Encounters], REMOVEFILTERS ( encounters[diagnosis_category] ) ) >= 10
+			    )
+			)
+		formatString: #,0
+		displayFolder: Chronic care
+		lineageTag: 085e3985-61cc-4335-9e15-999b51ca420a
+
+	measure 'Frequent Attender Encounters' =
+			SUMX (
+			    FILTER (
+			        VALUES ( encounters[patient_id] ),
+			        CALCULATE ( [Total Encounters], REMOVEFILTERS ( encounters[diagnosis_category] ) ) >= 10
+			    ),
+			    CALCULATE ( [Total Encounters] )
+			)
+		formatString: #,0
+		displayFolder: Chronic care
+		lineageTag: ec293ce0-54b1-4822-a904-2cbc671ea4a2
+
+	measure 'Frequent Attender Patient Share' = DIVIDE ( [Frequent Attenders], [Patients] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Chronic care
+		lineageTag: 33b4671d-aa97-4496-a0d7-e5ea22454413
+
+	measure 'Frequent Attender Encounter Share' = DIVIDE ( [Frequent Attender Encounters], [Total Encounters] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Chronic care
+		lineageTag: cad6869d-04d3-4281-9698-1346900906a6
+
+	measure Admissions =
+			
+			CALCULATE ( [Total Encounters], encounters[admitted_flag] = "Yes" )
+		formatString: #,0
+		displayFolder: Activity
+		lineageTag: c5e55905-e02f-4a84-bd0a-763b81a2a880
+
+	measure 'Admission Rate' =
+			
+			DIVIDE ( [Admissions], [Total Encounters] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Activity
+		lineageTag: 984c10e0-9bef-4f9e-b22b-b53286aec4d0
+
+	measure 'Readmissions 30d' =
+			
+			CALCULATE (
+			    [Total Encounters],
+			    encounters[admitted_flag] = "Yes",
+			    encounters[readmitted_within_30d] = "Yes"
+			)
+		formatString: #,0
+		displayFolder: Inpatient
+		lineageTag: eaa69de8-31b5-42b2-a855-95ff72974dc6
+
+	measure 'Readmission Rate 30d' =
+			
+			-- In-hospital deaths cannot be readmitted, so they are excluded from both parts
+			DIVIDE (
+			    CALCULATE ( [Readmissions 30d], KEEPFILTERS ( encounters[discharge_disposition] <> "Deceased" ) ),
+			    [Admissions] - [Inpatient Deaths]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Inpatient
+		lineageTag: 14bfdbc4-46f7-4763-8e70-11d47984c0b7
+
+	measure 'Baseline %' = DIVIDE(SUM('ScoreCard'[baseline_correct]), SUM('ScoreCard'[rows_in_scope]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Data quality
+		lineageTag: 6c6147f9-2044-41f7-81d9-aa3ee0c4996b
+
+	measure 'Final %' = DIVIDE(SUM('ScoreCard'[final_correct]), SUM('ScoreCard'[rows_in_scope]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Data quality
+		lineageTag: 9537be7f-ed94-4155-baba-fb90ce58e827
+
+	measure 'Improvement (pts)' = ([Final %] - [Baseline %]) * 100
+		formatString: 0.0
+		displayFolder: Data quality
+		lineageTag: 44369b68-a8ef-4c55-91ca-72c36310a26d
+
+	measure 'ICD conflicts' = CALCULATE(SUM('Cleaning_Breakdown'[rows]), 'Cleaning_Breakdown'[category] = "CONFLICT - typed code disagrees with diagnosis")
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: e9e76280-9237-448b-850b-e52381235763
+
+	measure 'Ambiguous dates' = CALCULATE(SUM('Cleaning_Breakdown'[rows]), 'Cleaning_Breakdown'[category] = "AMBIGUOUS (dd/mm or mm/dd)")
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 56bca4a2-5f50-4665-945c-91aa0ea7f813
+
+	measure 'Legitimately blank medications' = CALCULATE(SUM('Cleaning_Breakdown'[rows]), 'Cleaning_Breakdown'[category] = "blank - nothing documented")
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: efa5663f-c214-4692-a357-bf2b0ea457b4
+
+	measure 'Field values corrected' = SUM('ScoreCard'[final_correct]) - SUM('ScoreCard'[baseline_correct])
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: ace9c3ab-bc36-4469-bd6a-f17228b921dc
+
+	column Hide
+		isHidden
+		lineageTag: 22372d0f-122b-4ebc-9092-31bf8db4bbdb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hide]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Hide", 0 )
+

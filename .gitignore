@@ -1,0 +1,13 @@
+# Power BI cached data and per-user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+# Data files (too large for GitHub; synthetic data available on request)
+*.csv
+*.xlsx
+*.zip
+
+# OS / editor
+Thumbs.db
+.DS_Store

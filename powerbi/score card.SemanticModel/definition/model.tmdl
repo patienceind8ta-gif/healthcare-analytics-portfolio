@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Cleaning_Breakdown","ScoreCard","Encounters","Final Reports"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Cleaning_Breakdown
+ref table ScoreCard
+ref table Encounters
+ref table DateTableTemplate_39171f1a-8a1a-4afc-b9ad-877544b58193
+ref table LocalDateTable_1583a660-0ad8-4541-ab9d-efa5cfc30e46
+ref table LocalDateTable_ab3a2418-64e4-4dc8-b205-97c4323c3a53
+ref table LocalDateTable_361c0b4a-2d66-4cda-aece-a87112cff9a4
+ref table 'Final Reports'
+ref table LocalDateTable_4d3d04c5-4b6e-4987-9644-617ade6bcd46
+ref table Calendar
+ref table _Measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,75 @@
+table Calendar
+	lineageTag: 5e5c46bd-8f2d-486b-9331-f689f80ee599
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 3d93f8e6-560e-4709-9c58-ab5f94a53d58
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 97fb1297-8496-4320-a5c7-4a7fd2e5d347
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 8e5290d3-d0bc-4c30-a073-dbe9aa78e60e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: c7dbd7dc-dabf-4fd8-a054-10eb90dc316a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 0101aac8-8d73-4a26-bc9b-00b5f876cf30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: b877d8be-0d07-4c72-a8e5-c63e6abce552
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR MinD = DATE ( YEAR ( MIN ( encounters[encounter_date] ) ), 1, 1 )
+				VAR MaxD = DATE ( YEAR ( MAX ( encounters[encounter_date] ) ), 12, 31 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( MinD, MaxD ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmm" ),
+				    "Year Month", FORMAT ( [Date], "yyyy-mm" )
+				)
+
+	annotation PBI_Id = 145f938beb294552ba7a40713bed6b89
+

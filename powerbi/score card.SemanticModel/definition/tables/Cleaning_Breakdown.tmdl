@@ -1,0 +1,52 @@
+table Cleaning_Breakdown
+	lineageTag: 9508a27a-68f9-4aad-a01d-0cb10ad6a058
+
+	column field
+		dataType: string
+		lineageTag: 4e3ba6f9-deb3-4e2c-9343-af3332c30a35
+		summarizeBy: none
+		sourceColumn: field
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimension
+		dataType: string
+		lineageTag: 0a76b489-1e91-42a7-9b5a-4713a13325d3
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 80d46f3f-bb43-411c-b59f-fbdcae5729fb
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 02c2beed-c3c3-470a-a583-5899578de58c
+		summarizeBy: sum
+		sourceColumn: rows
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cleaning_Breakdown = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5433", "postgres"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dq_breakdown"]}[Data],
+				    #"Sorted Rows" = Table.Sort(#"Navigation 1",{{"field", Order.Ascending}})
+				in
+				  #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

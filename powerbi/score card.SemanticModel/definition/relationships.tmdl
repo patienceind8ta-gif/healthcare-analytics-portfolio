@@ -1,0 +1,34 @@
+relationship AutoDetected_6dca7446-4a41-4782-877a-2e3bd870b9b3
+	fromColumn: Cleaning_Breakdown.field
+	toColumn: ScoreCard.field
+
+relationship e6268735-4745-4071-9624-c7d963f307bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Encounters.date_of_birth
+	toColumn: LocalDateTable_1583a660-0ad8-4541-ab9d-efa5cfc30e46.Date
+
+relationship 2553be3f-74c8-4d81-83fa-79e154677970
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Encounters.admission_date
+	toColumn: LocalDateTable_ab3a2418-64e4-4dc8-b205-97c4323c3a53.Date
+
+relationship 51c48d65-0a3d-41c1-bf85-ece2732ca03e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Encounters.discharge_date
+	toColumn: LocalDateTable_361c0b4a-2d66-4cda-aece-a87112cff9a4.Date
+
+relationship 3d0186da-a8fd-47ca-a2c7-05a3bf22dfa2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Final Reports'.report_date
+	toColumn: LocalDateTable_4d3d04c5-4b6e-4987-9644-617ade6bcd46.Date
+
+relationship AutoDetected_3cb13a43-f190-46d7-afbd-0214c5cf64e1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Final Reports'.encounter_id
+	toColumn: Encounters.encounter_id
+
+relationship 91d84ea9-9f0b-75e8-64ae-6a1e7a47acba
+	fromColumn: Encounters.encounter_date
+	toColumn: Calendar.Date
+

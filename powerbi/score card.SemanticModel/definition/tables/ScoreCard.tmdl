@@ -1,0 +1,89 @@
+table ScoreCard
+	lineageTag: b4250033-1b6c-41a3-935e-54e6d81fb578
+
+	column field_order
+		dataType: int64
+		formatString: 0
+		lineageTag: f6ba8bd6-8608-4e28-96d7-46d953313ea1
+		summarizeBy: none
+		sourceColumn: field_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column field
+		dataType: string
+		lineageTag: db797343-7414-46a1-bb0f-093c925778d5
+		summarizeBy: none
+		sourceColumn: field
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_in_scope
+		dataType: int64
+		formatString: 0
+		lineageTag: 100b0094-ff17-4f46-b244-dcb07a1c47dd
+		summarizeBy: none
+		sourceColumn: rows_in_scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline_correct
+		dataType: int64
+		formatString: 0
+		lineageTag: be60b50a-f466-4388-a12d-106b466b6471
+		summarizeBy: none
+		sourceColumn: baseline_correct
+
+		annotation SummarizationSetBy = Automatic
+
+	column standardised
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bfa5521-a767-4529-aaf2-520cea5bda0d
+		summarizeBy: none
+		sourceColumn: standardised
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_correct
+		dataType: int64
+		formatString: 0
+		lineageTag: 5222b9b5-c8b7-4e4d-ae64-2fb2d75b9710
+		summarizeBy: none
+		sourceColumn: final_correct
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline_pct
+		dataType: double
+		lineageTag: ec7216ed-7de3-4ee4-b811-208f9ed968fb
+		summarizeBy: none
+		sourceColumn: baseline_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column final_pct
+		dataType: double
+		lineageTag: 21352d1d-4b80-4f2b-be5c-34de0dcf2c6f
+		summarizeBy: none
+		sourceColumn: final_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ScoreCard = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5433", "postgres"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dq_scorecard"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
