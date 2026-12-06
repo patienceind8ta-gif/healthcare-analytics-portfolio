@@ -11,3 +11,6 @@
 # OS / editor
 Thumbs.db
 .DS_Store
+
+# Local video (hosted via GitHub attachment in the README)
+*.mp4
